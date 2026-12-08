@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-label="Toky Aroniaina — Full-stack developer, AI and automation">
+  <style>
+    text { font-family: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #242424; }
+    .small { font-size: 22px; }
+    .muted { fill: #686868; }
+    .name { font-size: 112px; font-weight: 500; letter-spacing: -0.05em; }
+
+    /* The slime is alive on a 14 s loop: it breathes all the time, blinks, glances aside, hops once (3 s), hops twice (8 s) */
+    .part { transform-box: fill-box; }
+    .hop { animation: hop 14s infinite; }
+    .squash { transform-origin: 50% 100%; animation: squash 14s infinite; }
+    .breathe { transform-origin: 50% 100%; animation: breathe 3.4s ease-in-out infinite alternate; }
+    .shadow { transform-origin: 50% 50%; animation: shadow 14s infinite; }
+    .eyes { animation: look 11s ease-in-out infinite; }
+    .eye { transform-origin: 50% 50%; animation: blink 5.3s infinite; }
+    .shine { animation: shine 3.4s ease-in-out infinite alternate; }
+
+    @keyframes breathe { to { transform: scale(1.035, 0.962); } }
+    @keyframes shine { to { transform: translate(2px, -1.5px); } }
+    @keyframes blink { 0%, 91%, 95.5%, 100% { transform: scaleY(1); } 93% { transform: scaleY(0.06); } 97.5% { transform: scaleY(0.06); } }
+    @keyframes look { 0%, 38%, 62%, 78%, 94%, 100% { transform: translate(0, 0); } 43%, 57% { transform: translate(-8px, 1px); } 83%, 90% { transform: translate(7px, 0); } }
+    @keyframes hop {
+      0%, 21.5% { transform: translateY(0); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+      23.2% { transform: translateY(-78px); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
+      25%, 56% { transform: translateY(0); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+      57.6% { transform: translateY(-52px); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
+      59.2% { transform: translateY(0); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+      60.9% { transform: translateY(-92px); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
+      62.6%, 100% { transform: translateY(0); }
+    }
+    @keyframes squash {
+      0%, 19.5% { transform: scale(1, 1); }
+      21.5% { transform: scale(1.13, 0.85); }
+      22.3% { transform: scale(0.91, 1.11); }
+      23.2% { transform: scale(1, 1); }
+      24.6% { transform: scale(0.94, 1.08); }
+      25% { transform: scale(1.22, 0.76); }
+      26% { transform: scale(0.92, 1.08); }
+      27% { transform: scale(1.07, 0.94); }
+      28% { transform: scale(0.97, 1.03); }
+      29.2%, 54.5% { transform: scale(1, 1); }
+      56% { transform: scale(1.1, 0.88); }
+      56.8% { transform: scale(0.93, 1.09); }
+      57.6% { transform: scale(1, 1); }
+      59.2% { transform: scale(1.17, 0.81); }
+      60% { transform: scale(0.9, 1.12); }
+      60.9% { transform: scale(1, 1); }
+      62.2% { transform: scale(0.93, 1.09); }
+      62.6% { transform: scale(1.25, 0.74); }
+      63.6% { transform: scale(0.91, 1.09); }
+      64.6% { transform: scale(1.08, 0.93); }
+      65.6% { transform: scale(0.97, 1.03); }
+      66.8%, 100% { transform: scale(1, 1); }
+    }
+    @keyframes shadow {
+      0%, 21.5%, 25%, 56%, 59.2%, 62.6%, 100% { transform: scaleX(1); opacity: 0.16; }
+      23.2% { transform: scaleX(0.62); opacity: 0.07; }
+      57.6% { transform: scaleX(0.74); opacity: 0.1; }
+      60.9% { transform: scaleX(0.56); opacity: 0.06; }
+    }
+    @media (prefers-reduced-motion: reduce) { .part { animation: none !important; } }
+  </style>
+
+  <rect x="1" y="1" width="1198" height="398" rx="20" fill="#fafaf9" stroke="#dededb" stroke-width="2"/>
+  <text class="small" x="72" y="88">Full-stack developer · AI &amp; automation</text>
+  <text class="name" x="66" y="212">Toky</text>
+  <text class="name" x="66" y="312">Aroniaina<tspan fill="#0E5A6B">.</tspan></text>
+  <text class="small muted" x="72" y="358">Remote from Fianarantsoa, Madagascar</text>
+
+  <g transform="translate(940 338)">
+    <ellipse class="part shadow" cx="0" cy="6" rx="112" ry="11" fill="#242424" opacity="0.16"/>
+    <g class="part hop"><g class="part squash"><g class="part breathe">
+      <clipPath id="body"><path d="M-130-42C-130-150-62-192 4-192c78 0 132 52 129 140C132-14 82 0 0 0S-129-12-130-42Z"/></clipPath>
+      <path d="M-130-42C-130-150-62-192 4-192c78 0 132 52 129 140C132-14 82 0 0 0S-129-12-130-42Z" fill="#dcf0f8"/>
+      <g clip-path="url(#body)">
+        <ellipse cx="10" cy="-48" rx="122" ry="92" fill="#aab8f6"/>
+        <path d="M-96 6C-40 22 70 20 118-8L126 12-110 14Z" fill="#9aa8ee" opacity="0.55"/>
+      </g>
+      <g class="part shine" fill="#fff">
+        <ellipse cx="-60" cy="-150" rx="35" ry="17" transform="rotate(-27 -60 -150)"/>
+        <ellipse cx="-94" cy="-116" rx="12" ry="8" transform="rotate(-52 -94 -116)"/>
+        <path d="M56-170c40 16 58 46 58 76-10-30-28-56-58-76Z" opacity="0.7"/>
+      </g>
+      <path d="M-130-42C-130-150-62-192 4-192c78 0 132 52 129 140C132-14 82 0 0 0S-129-12-130-42Z" fill="none" stroke="#4a5878" stroke-width="3.5" stroke-linejoin="round"/>
+      <g class="part eyes" fill="none" stroke="#3b4160" stroke-width="3.6" stroke-linecap="round">
+        <g class="part eye"><path d="M-74-68-26-40M-38-58-25-47"/></g>
+        <g class="part eye"><path d="M80-72 34-40M46-58 33-47"/></g>
+      </g>
+    </g></g></g>
+  </g>
+</svg>
