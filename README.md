@@ -6,4 +6,4 @@
 
 <h1 align="center">ようこそ</h1>
 
-<p align="center"><sub>yōkoso · welcome</sub></p>
+<p align="center"><sub>yōkoso</sub></p>
