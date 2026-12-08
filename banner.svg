@@ -1,24 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-label="Toky Aroniaina — Full-stack developer, AI and automation">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-label="Toky Aroniaina">
   <style>
-    text { font-family: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #242424; }
-    .small { font-size: 22px; }
-    .muted { fill: #686868; }
-    .name { font-size: 112px; font-weight: 500; letter-spacing: -0.05em; }
-
-    /* The slime is alive on a 14 s loop: it breathes all the time, blinks, glances aside, hops once (3 s), hops twice (8 s) */
+    text { font-family: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #242424; font-size: 124px; font-weight: 500; letter-spacing: -0.05em; }
     .part { transform-box: fill-box; }
+
+    /* Frame: a ring of small lights walking round the border, motes of magic drifting up, stars twinkling, an aura breathing */
+    .ring { animation: march 26s linear infinite; }
+    .mote { opacity: 0; animation: rise 6s ease-in infinite; }
+    .star { transform-origin: 50% 50%; animation: twinkle 3.6s ease-in-out infinite; }
+    .aura { transform-origin: 50% 50%; animation: aura 3.4s ease-in-out infinite alternate; }
+    @keyframes march { to { stroke-dashoffset: -320; } }
+    @keyframes rise { 0% { opacity: 0; transform: translate(0, 0) scale(0.6); } 20% { opacity: 0.85; } 100% { opacity: 0; transform: translate(var(--dx), -130px) scale(1); } }
+    @keyframes twinkle { 0%, 100% { opacity: 0.15; transform: scale(0.5) rotate(0deg); } 50% { opacity: 0.9; transform: scale(1) rotate(45deg); } }
+    @keyframes aura { from { opacity: 0.55; transform: scale(0.94); } to { opacity: 1; transform: scale(1.04); } }
+
+    /* The slime, on a 14 s loop: it breathes all the time and blinks; twice it turns to look at the name, then hops
+       for joy (one hop at 3 s, two at 8 s); late in the loop it glances the other way */
     .hop { animation: hop 14s infinite; }
     .squash { transform-origin: 50% 100%; animation: squash 14s infinite; }
+    .lean { transform-origin: 50% 100%; animation: lean 14s ease-in-out infinite; }
     .breathe { transform-origin: 50% 100%; animation: breathe 3.4s ease-in-out infinite alternate; }
     .shadow { transform-origin: 50% 50%; animation: shadow 14s infinite; }
-    .eyes { animation: look 11s ease-in-out infinite; }
+    .eyes { animation: look 14s ease-in-out infinite; }
     .eye { transform-origin: 50% 50%; animation: blink 5.3s infinite; }
     .shine { animation: shine 3.4s ease-in-out infinite alternate; }
-
     @keyframes breathe { to { transform: scale(1.035, 0.962); } }
     @keyframes shine { to { transform: translate(2px, -1.5px); } }
     @keyframes blink { 0%, 91%, 95.5%, 100% { transform: scaleY(1); } 93% { transform: scaleY(0.06); } 97.5% { transform: scaleY(0.06); } }
-    @keyframes look { 0%, 38%, 62%, 78%, 94%, 100% { transform: translate(0, 0); } 43%, 57% { transform: translate(-8px, 1px); } 83%, 90% { transform: translate(7px, 0); } }
+    @keyframes look { 0%, 8%, 31%, 44%, 70%, 80%, 92%, 100% { transform: translate(0, 0); } 12%, 27% { transform: translate(-13px, 1px); } 48%, 66% { transform: translate(-13px, 1px); } 84%, 89% { transform: translate(8px, 0); } }
+    @keyframes lean { 0%, 8%, 31%, 44%, 70%, 100% { transform: rotate(0deg); } 12%, 27% { transform: rotate(-4deg); } 48%, 66% { transform: rotate(-4deg); } }
     @keyframes hop {
       0%, 21.5% { transform: translateY(0); animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
       23.2% { transform: translateY(-78px); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3); }
@@ -29,48 +38,39 @@
       62.6%, 100% { transform: translateY(0); }
     }
     @keyframes squash {
-      0%, 19.5% { transform: scale(1, 1); }
-      21.5% { transform: scale(1.13, 0.85); }
-      22.3% { transform: scale(0.91, 1.11); }
-      23.2% { transform: scale(1, 1); }
-      24.6% { transform: scale(0.94, 1.08); }
-      25% { transform: scale(1.22, 0.76); }
-      26% { transform: scale(0.92, 1.08); }
-      27% { transform: scale(1.07, 0.94); }
-      28% { transform: scale(0.97, 1.03); }
-      29.2%, 54.5% { transform: scale(1, 1); }
-      56% { transform: scale(1.1, 0.88); }
-      56.8% { transform: scale(0.93, 1.09); }
-      57.6% { transform: scale(1, 1); }
-      59.2% { transform: scale(1.17, 0.81); }
-      60% { transform: scale(0.9, 1.12); }
-      60.9% { transform: scale(1, 1); }
-      62.2% { transform: scale(0.93, 1.09); }
-      62.6% { transform: scale(1.25, 0.74); }
-      63.6% { transform: scale(0.91, 1.09); }
-      64.6% { transform: scale(1.08, 0.93); }
-      65.6% { transform: scale(0.97, 1.03); }
+      0%, 19.5% { transform: scale(1, 1); } 21.5% { transform: scale(1.13, 0.85); } 22.3% { transform: scale(0.91, 1.11); }
+      23.2% { transform: scale(1, 1); } 24.6% { transform: scale(0.94, 1.08); } 25% { transform: scale(1.22, 0.76); }
+      26% { transform: scale(0.92, 1.08); } 27% { transform: scale(1.07, 0.94); } 28% { transform: scale(0.97, 1.03); }
+      29.2%, 54.5% { transform: scale(1, 1); } 56% { transform: scale(1.1, 0.88); } 56.8% { transform: scale(0.93, 1.09); }
+      57.6% { transform: scale(1, 1); } 59.2% { transform: scale(1.17, 0.81); } 60% { transform: scale(0.9, 1.12); }
+      60.9% { transform: scale(1, 1); } 62.2% { transform: scale(0.93, 1.09); } 62.6% { transform: scale(1.25, 0.74); }
+      63.6% { transform: scale(0.91, 1.09); } 64.6% { transform: scale(1.08, 0.93); } 65.6% { transform: scale(0.97, 1.03); }
       66.8%, 100% { transform: scale(1, 1); }
     }
     @keyframes shadow {
       0%, 21.5%, 25%, 56%, 59.2%, 62.6%, 100% { transform: scaleX(1); opacity: 0.16; }
-      23.2% { transform: scaleX(0.62); opacity: 0.07; }
-      57.6% { transform: scaleX(0.74); opacity: 0.1; }
-      60.9% { transform: scaleX(0.56); opacity: 0.06; }
+      23.2% { transform: scaleX(0.62); opacity: 0.07; } 57.6% { transform: scaleX(0.74); opacity: 0.1; } 60.9% { transform: scaleX(0.56); opacity: 0.06; }
     }
-    @media (prefers-reduced-motion: reduce) { .part { animation: none !important; } }
+    @media (prefers-reduced-motion: reduce) { .part, .ring { animation: none !important; } .mote { opacity: 0.5; } }
   </style>
+  <defs>
+    <radialGradient id="glow"><stop offset="0" stop-color="#bcd9fb" stop-opacity="0.75"/><stop offset="1" stop-color="#bcd9fb" stop-opacity="0"/></radialGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fb4ee"/><stop offset="0.5" stop-color="#6fd3d6"/><stop offset="1" stop-color="#b9a6f2"/></linearGradient>
+    <clipPath id="body"><path d="M-130-42C-130-150-62-192 4-192c78 0 132 52 129 140C132-14 82 0 0 0S-129-12-130-42Z"/></clipPath>
+  </defs>
 
-  <rect x="1" y="1" width="1198" height="398" rx="20" fill="#fafaf9" stroke="#dededb" stroke-width="2"/>
-  <text class="small" x="72" y="88">Full-stack developer · AI &amp; automation</text>
-  <text class="name" x="66" y="212">Toky</text>
-  <text class="name" x="66" y="312">Aroniaina<tspan fill="#0E5A6B">.</tspan></text>
-  <text class="small muted" x="72" y="358">Remote from Fianarantsoa, Madagascar</text>
+  <rect x="1" y="1" width="1198" height="398" rx="26" fill="#fafaf9" stroke="#dededb" stroke-width="2"/>
+  <rect class="ring" x="14" y="14" width="1172" height="372" rx="18" fill="none" stroke="url(#edge)" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 16"/>
+  <ellipse class="part aura" cx="940" cy="250" rx="250" ry="170" fill="url(#glow)"/>
+  <circle class="part mote" cx="923" cy="268" r="4.0" fill="#9aa8ee" style="animation-duration:6.4s;animation-delay:-4.1s;--dx:-11px"/><circle class="part mote" cx="944" cy="282" r="3.7" fill="#7fb7f0" style="animation-duration:4.9s;animation-delay:-2.4s;--dx:1px"/><circle class="part mote" cx="1081" cy="283" r="3.1" fill="#9aa8ee" style="animation-duration:6.1s;animation-delay:-3.6s;--dx:4px"/><circle class="part mote" cx="1059" cy="163" r="1.7" fill="#b9a6f2" style="animation-duration:8.0s;animation-delay:-4.8s;--dx:-6px"/><circle class="part mote" cx="973" cy="191" r="2.2" fill="#7fb7f0" style="animation-duration:5.7s;animation-delay:-0.0s;--dx:-2px"/><circle class="part mote" cx="860" cy="360" r="4.2" fill="#6fd3d6" style="animation-duration:7.9s;animation-delay:-5.7s;--dx:9px"/><circle class="part mote" cx="945" cy="156" r="3.1" fill="#6fd3d6" style="animation-duration:4.9s;animation-delay:-0.9s;--dx:-4px"/><circle class="part mote" cx="1105" cy="328" r="1.6" fill="#b9a6f2" style="animation-duration:5.3s;animation-delay:-7.3s;--dx:-4px"/><circle class="part mote" cx="1015" cy="238" r="3.1" fill="#6fd3d6" style="animation-duration:5.3s;animation-delay:-5.4s;--dx:-15px"/><circle class="part mote" cx="880" cy="352" r="3.6" fill="#7fb7f0" style="animation-duration:5.0s;animation-delay:-2.0s;--dx:-18px"/><circle class="part mote" cx="927" cy="252" r="3.4" fill="#9aa8ee" style="animation-duration:5.3s;animation-delay:-4.1s;--dx:-3px"/><circle class="part mote" cx="898" cy="233" r="4.2" fill="#6fd3d6" style="animation-duration:4.5s;animation-delay:-6.9s;--dx:18px"/><circle class="part mote" cx="767" cy="189" r="4.2" fill="#7fb7f0" style="animation-duration:6.9s;animation-delay:-4.6s;--dx:18px"/><circle class="part mote" cx="837" cy="204" r="3.6" fill="#7fb7f0" style="animation-duration:5.8s;animation-delay:-2.4s;--dx:-15px"/><circle class="part mote" cx="198" cy="326" r="1.6" fill="#9aa8ee" style="animation-duration:6.0s;animation-delay:-5.0s;--dx:17px"/><circle class="part mote" cx="379" cy="319" r="3.9" fill="#9aa8ee" style="animation-duration:5.2s;animation-delay:-1.2s;--dx:11px"/><circle class="part mote" cx="225" cy="273" r="3.5" fill="#b9a6f2" style="animation-duration:8.3s;animation-delay:-1.6s;--dx:14px"/><circle class="part mote" cx="458" cy="301" r="1.9" fill="#9aa8ee" style="animation-duration:4.7s;animation-delay:-7.7s;--dx:9px"/><circle class="part mote" cx="318" cy="300" r="4.0" fill="#7fb7f0" style="animation-duration:6.5s;animation-delay:-4.2s;--dx:-13px"/><circle class="part mote" cx="376" cy="328" r="3.2" fill="#9aa8ee" style="animation-duration:4.8s;animation-delay:-1.7s;--dx:9px"/><circle class="part mote" cx="106" cy="299" r="2.2" fill="#9aa8ee" style="animation-duration:4.7s;animation-delay:-2.3s;--dx:-15px"/><circle class="part mote" cx="151" cy="304" r="2.5" fill="#9aa8ee" style="animation-duration:7.4s;animation-delay:-4.2s;--dx:3px"/>
+  <g transform="translate(742 96) scale(1.5)"><path class="part star" d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z" fill="#8fb4ee" style="animation-delay:0s"/></g><g transform="translate(1128 74) scale(1.1)"><path class="part star" d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z" fill="#8fb4ee" style="animation-delay:-1.3s"/></g><g transform="translate(1146 238) scale(0.8)"><path class="part star" d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z" fill="#8fb4ee" style="animation-delay:-2.4s"/></g><g transform="translate(796 236) scale(0.7)"><path class="part star" d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z" fill="#8fb4ee" style="animation-delay:-0.7s"/></g><g transform="translate(598 78) scale(0.9)"><path class="part star" d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z" fill="#8fb4ee" style="animation-delay:-1.9s"/></g><g transform="translate(96 338) scale(0.8)"><path class="part star" d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z" fill="#8fb4ee" style="animation-delay:-2.9s"/></g><g transform="translate(676 326) scale(0.6)"><path class="part star" d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z" fill="#8fb4ee" style="animation-delay:-0.4s"/></g>
+
+  <text x="66" y="196">Toky</text>
+  <text x="66" y="308">Aroniaina<tspan fill="#0E5A6B">.</tspan></text>
 
   <g transform="translate(940 338)">
     <ellipse class="part shadow" cx="0" cy="6" rx="112" ry="11" fill="#242424" opacity="0.16"/>
-    <g class="part hop"><g class="part squash"><g class="part breathe">
-      <clipPath id="body"><path d="M-130-42C-130-150-62-192 4-192c78 0 132 52 129 140C132-14 82 0 0 0S-129-12-130-42Z"/></clipPath>
+    <g class="part hop"><g class="part squash"><g class="part lean"><g class="part breathe">
       <path d="M-130-42C-130-150-62-192 4-192c78 0 132 52 129 140C132-14 82 0 0 0S-129-12-130-42Z" fill="#dcf0f8"/>
       <g clip-path="url(#body)">
         <ellipse cx="10" cy="-48" rx="122" ry="92" fill="#aab8f6"/>
@@ -86,6 +86,6 @@
         <g class="part eye"><path d="M-74-68-26-40M-38-58-25-47"/></g>
         <g class="part eye"><path d="M80-72 34-40M46-58 33-47"/></g>
       </g>
-    </g></g></g>
+    </g></g></g></g>
   </g>
 </svg>
